@@ -1,0 +1,78 @@
+name: CRM Automation CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CRM-automation/**"
+      - ".github/workflows/crm-automation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "CRM-automation/**"
+      - ".github/workflows/crm-automation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crm-automation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cucumber:
+    name: CRM BDD tests (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: CRM-automation
+    env:
+      CI: true
+      CRM_BASE_URL: ${{ vars.CRM_BASE_URL || 'https://demo.suiteondemand.com' }}
+      CRM_USERNAME: ${{ vars.CRM_USERNAME || 'will' }}
+      CRM_PASSWORD: ${{ secrets.CRM_PASSWORD || 'will' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: CRM-automation/package-lock.json
+
+      - name: Set up Java for Allure
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Cucumber scenarios
+        run: npm test
+
+      - name: Generate Allure report
+        if: always()
+        run: npm run report:generate
+
+      - name: Upload reports and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crm-automation-reports
+          path: |
+            CRM-automation/reports/allure-results/
+            CRM-automation/reports/allure-report/
+            CRM-automation/screenshots/
+            CRM-automation/traces/
+            CRM-automation/videos/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,17 @@
+{
+  "lead": {
+    "firstName": "CRM",
+    "lastName": "Automation Lead",
+    "email": "crm-automation-lead@example.invalid"
+  },
+  "customer": {
+    "name": "CRM Automation Sample Customer",
+    "type": "Customer"
+  },
+  "opportunity": {
+    "name": "CRM Automation Sample Opportunity",
+    "amount": "12500",
+    "type": "New Business",
+    "salesStage": "Qualification"
+  }
+}

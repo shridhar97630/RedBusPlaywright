@@ -1,0 +1,30 @@
+{
+  "name": "crm-automation",
+  "version": "1.0.0",
+  "description": "SuiteCRM browser automation with Playwright, Cucumber BDD, and Allure",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pretest": "node scripts/prepare-reports.js",
+    "test": "cucumber-js --config config/cucumber.js",
+    "pretest:smoke": "node scripts/prepare-reports.js",
+    "test:smoke": "cucumber-js --config config/cucumber.js --tags @smoke",
+    "pretest:regression": "node scripts/prepare-reports.js",
+    "test:regression": "cucumber-js --config config/cucumber.js --tags @regression",
+    "report:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "report:open": "allure open reports/allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "allure-commandline": "^2.46.2",
+    "allure-cucumberjs": "^3.15.0",
+    "dotenv": "^18.0.10",
+    "playwright": "^1.65.2"
+  }
+}

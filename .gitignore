@@ -12,3 +12,15 @@ merv-report/
 screenshots/
 videos/
 traces/
+!CRM-automation/reports/
+CRM-automation/reports/*
+!CRM-automation/reports/.gitkeep
+!CRM-automation/screenshots/
+CRM-automation/screenshots/*
+!CRM-automation/screenshots/.gitkeep
+!CRM-automation/traces/
+CRM-automation/traces/*
+!CRM-automation/traces/.gitkeep
+!CRM-automation/videos/
+CRM-automation/videos/*
+!CRM-automation/videos/.gitkeep

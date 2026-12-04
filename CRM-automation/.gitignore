@@ -1,0 +1,12 @@
+.env
+node_modules/
+reports/allure-results/*
+!reports/.gitkeep
+!reports/allure-results/.gitkeep
+reports/allure-report/
+screenshots/*
+!screenshots/.gitkeep
+traces/*
+!traces/.gitkeep
+videos/*
+!videos/.gitkeep
